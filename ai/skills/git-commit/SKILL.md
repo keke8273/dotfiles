@@ -15,16 +15,15 @@ Use this skill when you need to:
 
 ## Commit message format
 
-Always follow conventional commit format:a
+Always follow conventional commit format:
 
 ```
-type(scope): subject
+[JIRA ID] type(scope): subject
 
 body (optional)
 
 footer (optional)
 ```
-Always include scope in commit message
 
 ## Commit types
 
@@ -46,6 +45,10 @@ Always include scope in commit message
 5. Reference issues in footer if applicable: `Closes #42` or `Fixes #123`
 6. Include a meaningful body for complex changes that explain the why, not the what
 7. Separate subject, body, and footer with blank lines
+8. JIRA ID is <Project>-<Number>, where Project should be in all capital letters
+9. Use the branch name to extract the JIRA ID.
+10. Branch is named in <commit_type>/<project>-<number>-<branchname> format
+11. JIRA ID should always at the start of title
 
 ## Examples
 
