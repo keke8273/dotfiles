@@ -1,3 +1,11 @@
+# Load direnv's .envrc for the current directory (and print its one-time
+# "loading/export" message) before the p10k instant prompt preamble, so that
+# console output doesn't happen after it. Subsequent directory changes are
+# still handled by the "direnv hook zsh" precmd/chpwd hook set up below.
+if (( $+commands[direnv] )); then
+  eval "$(direnv export zsh)"
+fi
+
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
 # confirmations, etc.) must go above this block; everything else may go below.
@@ -107,6 +115,7 @@ source $ZSH/oh-my-zsh.sh
 # For a full list of active aliases, run `alias`.
 #
 alias gs="git status"
+alias grd="git fetch origin develop && git rebase origin/develop"
 # Example aliases
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
@@ -117,3 +126,8 @@ alias gs="git status"
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+# Integrate with direnv (handles directory changes after shell startup;
+# the initial load for the startup directory is handled above, before the
+# p10k instant prompt preamble)
+eval "$(direnv hook zsh)"
