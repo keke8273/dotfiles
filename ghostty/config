@@ -55,8 +55,10 @@ keybind = ctrl+shift+up=goto_split:up
 keybind = ctrl+shift+down=goto_split:down
 keybind = ctrl+shift+enter=goto_split:next
 keybind = ctrl+shift+x=close_surface
+keybind = shift+insert=paste_from_clipboard
 
 # Clipboard integration
 clipboard-read = allow
 clipboard-write = allow
 clipboard-paste-protection = false
+copy-on-select = clipboard
